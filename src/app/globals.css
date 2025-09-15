@@ -24,3 +24,32 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Mobile Pricing Slider */
+@media (max-width: 768px) {
+  .pricing-cards-container {
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    padding: 0 1rem !important;
+  }
+  
+  .pricing-cards-container::-webkit-scrollbar {
+    display: none !important;
+  }
+  
+  .pricing-cards-grid {
+    display: flex !important;
+    gap: 1rem !important;
+    width: max-content !important;
+  }
+  
+  .pricing-card {
+    min-width: calc(100vw - 3rem) !important;
+    max-width: calc(100vw - 3rem) !important;
+    scroll-snap-align: start !important;
+    flex-shrink: 0 !important;
+  }
+}
