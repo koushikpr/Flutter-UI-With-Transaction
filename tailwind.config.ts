@@ -9,7 +9,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        mont: ['Montserrat', 'var(--font-mont)', 'sans-serif'],
+        poppins: ['Poppins', 'var(--font-poppins)', 'sans-serif'],
       },
       colors: {
         background: "var(--background)",

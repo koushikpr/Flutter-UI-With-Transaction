@@ -22,7 +22,7 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Poppins', Arial, Helvetica, sans-serif;
 }
 
 /* Mobile Pricing Slider */
@@ -36,7 +36,7 @@ body {
     padding: 0 1rem !important;
   }
   
-  .pricing-cards-container::-webkit-scrollbar {
+  .pricing-cards-container::-webkit-scrollbar { 
     display: none !important;
   }
   
@@ -51,5 +51,15 @@ body {
     max-width: calc(100vw - 3rem) !important;
     scroll-snap-align: start !important;
     flex-shrink: 0 !important;
+  }
+}
+
+/* BAGR R Flip Animation */
+@keyframes flipR {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(180deg);
   }
 }

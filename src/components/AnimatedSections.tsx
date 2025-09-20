@@ -145,38 +145,50 @@ export default function AnimatedSections({ sections }: AnimatedSectionsProps) {
     }
   }, [])
 
-  // Handle Features button click
+  // Handle Why BAGR button click
+  const handleWhyBagrClick = useCallback((e: React.MouseEvent) => {
+    e.preventDefault()
+    if (gotoSectionRef.current && !animatingRef.current) {
+      const whyBagrIndex = sections.findIndex(section => section.id === 'future')
+      if (whyBagrIndex !== -1) {
+        const direction = currentIndexRef.current < whyBagrIndex ? 1 : -1
+        gotoSectionRef.current(whyBagrIndex, direction)
+      }
+    }
+  }, [sections])
+
+  // Handle Features button click (Why Now)
   const handleFeaturesClick = useCallback((e: React.MouseEvent) => {
     e.preventDefault()
     if (gotoSectionRef.current && !animatingRef.current) {
-      const featuresIndex = sections.findIndex(section => section.id === 'future')
-      if (featuresIndex !== -1) {
-        const direction = currentIndexRef.current < featuresIndex ? 1 : -1
-        gotoSectionRef.current(featuresIndex, direction)
+      const whyNowIndex = sections.findIndex(section => section.id === 'whynow')
+      if (whyNowIndex !== -1) {
+        const direction = currentIndexRef.current < whyNowIndex ? 1 : -1
+        gotoSectionRef.current(whyNowIndex, direction)
       }
     }
   }, [sections])
 
-  // Handle Pricing button click
+  // Handle Why Us button click
   const handlePricingClick = useCallback((e: React.MouseEvent) => {
     e.preventDefault()
     if (gotoSectionRef.current && !animatingRef.current) {
-      const pricingIndex = sections.findIndex(section => section.id === 'pricing')
-      if (pricingIndex !== -1) {
-        const direction = currentIndexRef.current < pricingIndex ? 1 : -1
-        gotoSectionRef.current(pricingIndex, direction)
+      const whyUsIndex = sections.findIndex(section => section.id === 'whyus')
+      if (whyUsIndex !== -1) {
+        const direction = currentIndexRef.current < whyUsIndex ? 1 : -1
+        gotoSectionRef.current(whyUsIndex, direction)
       }
     }
   }, [sections])
 
-  // Handle About Us button click
+  // Handle What's In It For You button click
   const handleAboutClick = useCallback((e: React.MouseEvent) => {
     e.preventDefault()
     if (gotoSectionRef.current && !animatingRef.current) {
-      const aboutIndex = sections.findIndex(section => section.id === 'about')
-      if (aboutIndex !== -1) {
-        const direction = currentIndexRef.current < aboutIndex ? 1 : -1
-        gotoSectionRef.current(aboutIndex, direction)
+      const whatsInItIndex = sections.findIndex(section => section.id === 'whatsinit')
+      if (whatsInItIndex !== -1) {
+        const direction = currentIndexRef.current < whatsInItIndex ? 1 : -1
+        gotoSectionRef.current(whatsInItIndex, direction)
       }
     }
   }, [sections])
@@ -260,45 +272,53 @@ export default function AnimatedSections({ sections }: AnimatedSectionsProps) {
 
   return (
     <div ref={containerRef} className="relative h-screen w-full overflow-hidden">
-      {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-30 flex items-center justify-center px-8 h-28 text-white uppercase tracking-widest text-sm md:text-base">
-        <nav className="flex items-center space-x-8">
-          <button 
-            onClick={handleHomeClick}
-            className="text-white hover:text-gray-300 transition-colors duration-300 hover:scale-105 transform cursor-pointer"
-          >
-            Home
-          </button>
-          <button 
-            onClick={handleFeaturesClick}
-            className="text-white hover:text-gray-300 transition-colors duration-300 hover:scale-105 transform cursor-pointer"
-          >
-            Features
-          </button>
-          <button 
-            onClick={handlePricingClick}
-            className="text-white hover:text-gray-300 transition-colors duration-300 hover:scale-105 transform cursor-pointer"
-          >
-            Pricing
-          </button>
-          <button 
-            onClick={handleAboutClick}
-            className="text-white hover:text-gray-300 transition-colors duration-300 hover:scale-105 transform cursor-pointer"
-          >
-            About Us
-          </button>
-        </nav>
-      </header>
+      {/* Header - Hidden on pricing page */}
+      {currentSectionId !== 'pricing' && (
+        <header className="fixed top-0 left-0 right-0 z-30 flex items-center justify-center px-8 h-28 text-white uppercase tracking-widest text-sm md:text-base">
+          <nav className="flex items-center space-x-8">
+            <button 
+              onClick={handleHomeClick}
+              className="text-white hover:text-gray-300 transition-colors duration-300 hover:scale-105 transform cursor-pointer"
+            >
+              Home
+            </button>
+            <button 
+              onClick={handleWhyBagrClick}
+              className="text-white hover:text-gray-300 transition-colors duration-300 hover:scale-105 transform cursor-pointer"
+            >
+              Why BAGR
+            </button>
+            <button 
+              onClick={handleFeaturesClick}
+              className="text-white hover:text-gray-300 transition-colors duration-300 hover:scale-105 transform cursor-pointer"
+            >
+              Why Now
+            </button>
+            <button 
+              onClick={handlePricingClick}
+              className="text-white hover:text-gray-300 transition-colors duration-300 hover:scale-105 transform cursor-pointer"
+            >
+              Why Us
+            </button>
+            <button 
+              onClick={handleAboutClick}
+              className="text-white hover:text-gray-300 transition-colors duration-300 hover:scale-105 transform cursor-pointer"
+            >
+              What&apos;s In It For You
+            </button>
+          </nav>
+        </header>
+      )}
 
-      {/* Static iPhone Mockup - Right Side with Transparent Screen - Hidden on Future, Pricing and About pages, and on mobile */}
+      {/* Static iPhone Mockup - Right Side with Transparent Screen - Hidden on Future, Pricing, About and WhyNow pages, and on mobile */}
       <div className={`fixed right-1/4 top-1/2 transform translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none transition-opacity duration-500 hidden lg:block ${
-        currentSectionId === 'future' || currentSectionId === 'pricing' || currentSectionId === 'about' ? 'opacity-0' : 'opacity-100'
+        currentSectionId === 'future' || currentSectionId === 'pricing' || currentSectionId === 'about' || currentSectionId === 'whynow' || currentSectionId === 'whyus' || currentSectionId === 'whatsinit' ? 'opacity-0' : 'opacity-100'
       }`}>
         <div className="relative">
           {/* iPhone Frame - Just the border, no background */}
-          <div className="w-64 h-[520px] border-8 border-black rounded-[3rem] shadow-2xl bg-transparent">
+          <div className="w-64 h-[520px] border-8 border-gray-900 rounded-[3rem] shadow-xl bg-transparent">
             {/* Inner screen bezel */}
-            <div className="w-full h-full border-2 border-gray-700 rounded-[2rem] bg-transparent relative overflow-hidden">
+            <div className="w-full h-full border-2 border-gray-800 rounded-[2rem] bg-transparent relative overflow-hidden">
               {/* Phone Images - One for each section */}
               {sections.map((section, index) => (
                 <div
@@ -328,12 +348,39 @@ export default function AnimatedSections({ sections }: AnimatedSectionsProps) {
           </div>
           
           {/* Side Buttons */}
-          <div className="absolute -left-2 top-20 w-1 h-8 bg-gray-800 rounded-l-sm"></div>
-          <div className="absolute -left-2 top-32 w-1 h-12 bg-gray-800 rounded-l-sm"></div>
-          <div className="absolute -left-2 top-48 w-1 h-12 bg-gray-800 rounded-l-sm"></div>
-          <div className="absolute -right-2 top-28 w-1 h-16 bg-gray-800 rounded-r-sm"></div>
+          <div className="absolute -left-2 top-20 w-1 h-8 bg-gray-900 rounded-l-sm"></div>
+          <div className="absolute -left-2 top-32 w-1 h-12 bg-gray-900 rounded-l-sm"></div>
+          <div className="absolute -left-2 top-48 w-1 h-12 bg-gray-900 rounded-l-sm"></div>
+          <div className="absolute -right-2 top-28 w-1 h-16 bg-gray-900 rounded-r-sm"></div>
         </div>
       </div>
+
+      {/* Sticky Footer - Always visible at bottom except on pricing page */}
+      {currentSectionId !== 'pricing' && (
+        <div className="fixed bottom-0 left-0 right-0 z-20 pointer-events-none">
+          <div className="text-center pb-6">
+            <div className="space-y-3 pointer-events-auto">
+              <p className="text-sm text-white/70">
+                Going Live Soon ! Drop your email for secrets + Founder Access + 33% discount
+              </p>
+              
+              {/* Email input form - compact */}
+              <div className="flex justify-center">
+                <div className="flex gap-2 max-w-xs">
+                  <input
+                    type="email"
+                    placeholder="Enter email"
+                    className="flex-1 px-3 py-2 text-sm rounded-lg bg-white/10 backdrop-blur-lg border border-white/20 text-white placeholder-white/50 focus:outline-none focus:ring-1 focus:ring-purple-400 focus:border-transparent"
+                  />
+                  <button className="px-4 py-2 text-sm bg-gradient-to-r from-purple-500 to-pink-600 text-white font-medium rounded-lg hover:scale-105 transform transition-all duration-300">
+                    Join
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Sections */}
       {sections.map((section, index) => (
@@ -363,12 +410,12 @@ export default function AnimatedSections({ sections }: AnimatedSectionsProps) {
                 }}
                 className="bg absolute top-0 left-0 w-full h-full flex items-center justify-center bg-cover bg-center"
                 style={{
-                  backgroundImage: `linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.1) 100%), url(${section.backgroundImage})`,
+                  backgroundImage: `linear-gradient(180deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0.6) 100%), url(${section.backgroundImage})`,
                   backgroundColor: section.backgroundColor || '#000'
                 }}
               >
                 <div className={`z-50 ${
-                  section.id === 'welcome' || section.id === 'features' || section.id === 'innovation' || section.id === 'experience' || section.id === 'future' ? 'text-left pl-8 md:pl-16 lg:pl-24' : 'text-center px-4'
+                  section.id === 'welcome' || section.id === 'features' || section.id === 'innovation' || section.id === 'experience' || section.id === 'future' || section.id === 'whynow' || section.id === 'whyus' || section.id === 'whatsinit' ? 'text-left pl-8 md:pl-16 lg:pl-24' : 'text-center px-4'
                 }`} style={{ width: '90vw', maxWidth: '1200px' }}>
                   <h2
                     ref={(el) => {
@@ -376,22 +423,51 @@ export default function AnimatedSections({ sections }: AnimatedSectionsProps) {
                     }}
                     className="section-heading text-white font-semibold"
         style={{
-          fontSize: section.id === 'pricing' ? 'clamp(1.5rem, 6vw, 6rem)' : 'clamp(2rem, 8vw, 10rem)',
-          marginRight: '-0.5em'
+          fontSize: section.id === 'pricing' ? 'clamp(1.5rem, 4.5vw, 4.5rem)' : section.id === 'whatsinit' ? 'clamp(2rem, 6vw, 6rem)' : 'clamp(2rem, 8vw, 10rem)',
+          marginRight: '-0.5em',
+          marginTop: section.id === 'pricing' || section.id === 'whatsinit' ? '2rem' : '0',
+          letterSpacing: section.id === 'whatsinit' ? '-0.02em' : 'normal',
+          fontWeight: section.id === 'whatsinit' ? '600' : section.heading === 'BAGR' ? 'bold' : 'normal'
         }}
                   >
-                    {section.heading}
+                    {section.heading === 'BAGR' ? (
+                      <>
+                        BAG
+                        <span 
+                          className="inline-block animate-flip-r"
+                          style={{
+                            animation: 'flipR 1s ease-in-out 1s 1',
+                            animationFillMode: 'both',
+                            transformOrigin: 'center'
+                          }}
+                        >
+                          R
+                        </span>
+                      </>
+                    ) : (
+                      section.heading
+                    )}
                   </h2>
                   
                   {section.id === 'welcome' && (
-                    <div className="mt-8 space-y-6">
+                    <div className="mt-0 space-y-0">
+                      {/* First group - BAGR title and subtitle close together with extreme white */}
+                      <div className="space-y-1">
+                        <p className="text-xl md:text-2xl lg:text-3xl font-medium text-white leading-relaxed">
+                          The Beat Drop Just Got a Buy Now Button
+                        </p>
+                      </div>
                       
-                      <p className="text-xl md:text-2xl lg:text-3xl font-medium text-white/80 leading-relaxed">
-                            Bid. Bag. Bar.
-                      </p>
-                      <p className="text-lg md:text-xl lg:text-2xl text-white/70 leading-relaxed max-w-2xl">
-                        The only platform where producers turn beats into real-time income by going live.
-                      </p>
+                      {/* Second group - pushed down with more spacing */}
+                      <div className="mt-12 space-y-4">
+                        <p className="text-lg md:text-xl lg:text-2xl text-white leading-relaxed max-w-2xl">
+                          Real Time Auctons | Live Storefronts | Instant Cash
+                        </p>
+                        <p className="text-lg md:text-xl lg:text-2xl text-white leading-relaxed max-w-2xl">
+                          For Producers, By Producers, No Cap!
+                        </p>
+                      </div>
+                      
                     </div>
                   )}
                   
@@ -403,6 +479,358 @@ export default function AnimatedSections({ sections }: AnimatedSectionsProps) {
                       <p className="text-lg md:text-xl lg:text-2xl text-white/70 leading-relaxed max-w-2xl">
                         The only platform where Artists turn beats into real-time income by going live.
                       </p>
+                    </div>
+                  )}
+                  
+                  {section.id === 'future' && (
+                    <div className="mt-8 space-y-8 max-w-4xl">
+                      {/* Main heading with arrow */}
+                      <div className="space-y-4">
+                        <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight">
+                          
+                          <span className="text-white">
+                            The Future Beatconomy
+                          </span>
+                        </h3>
+                      </div>
+                      
+                      {/* Old vs New comparison */}
+                      <div className="space-y-6">
+                        <div className="text-left">
+                          <p className="text-lg md:text-xl text-white/70 mb-4 font-medium">
+                            <span className="text-gray-400">Old Beat Marketplaces?</span>
+                          </p>
+                          <div className="flex flex-wrap gap-3 mb-6">
+                            <div className="group">
+                              <span className="px-4 py-2 bg-red-500/20 text-red-300 rounded-xl text-sm font-medium border border-red-500/40 hover:border-red-400/60 hover:bg-red-500/30 hover:shadow-[0_0_10px_rgba(239,68,68,0.3)] transition-all duration-300 cursor-default">
+                                static.
+                              </span>
+                            </div>
+                            <div className="group">
+                              <span className="px-4 py-2 bg-red-500/20 text-red-300 rounded-xl text-sm font-medium border border-red-500/40 hover:border-red-400/60 hover:bg-red-500/30 hover:shadow-[0_0_10px_rgba(239,68,68,0.3)] transition-all duration-300 cursor-default">
+                                saturated.
+                              </span>
+                            </div>
+                            <div className="group">
+                              <span className="px-4 py-2 bg-red-500/20 text-red-300 rounded-xl text-sm font-medium border border-red-500/40 hover:border-red-400/60 hover:bg-red-500/30 hover:shadow-[0_0_10px_rgba(239,68,68,0.3)] transition-all duration-300 cursor-default">
+                                napster-core.
+                              </span>
+                            </div>
+                          </div>
+                        </div>
+                        
+                        {/* BAGR = different */}
+                        <div className="text-left">
+                          <p className="text-xl md:text-2xl font-bold text-white mb-6">
+                            <span className="drop-shadow-[0_0_8px_rgba(255,255,255,0.4)]">BAGR =</span> 
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-cyan-400 drop-shadow-[0_0_15px_rgba(168,85,247,0.7)] animate-pulse"> Bid Auction Grab Repeat</span>
+                          </p>
+                          
+                          {/* Feature list */}
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="flex items-center space-x-4 p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-purple-500/30 hover:border-purple-400/50 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all duration-300 group">
+                              <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] shadow-[0_0_8px_rgba(168,85,247,0.3)] transition-all duration-300">
+                                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                </svg>
+                              </div>
+                              <div>
+                                <span className="text-white font-semibold text-lg">Mobile-Native</span>
+                                <p className="text-white/60 text-sm">Built for mobile-first experience</p>
+                              </div>
+                            </div>
+                            
+                            <div className="flex items-center space-x-4 p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-purple-500/30 hover:border-purple-400/50 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all duration-300 group">
+                              <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] shadow-[0_0_8px_rgba(168,85,247,0.3)] transition-all duration-300">
+                                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
+                                </svg>
+                              </div>
+                              <div>
+                                <span className="text-white font-semibold text-lg">Live Bidding Wars</span>
+                                <p className="text-white/60 text-sm">Real-time competitive bidding</p>
+                              </div>
+                            </div>
+                            
+                            <div className="flex items-center space-x-4 p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-purple-500/30 hover:border-purple-400/50 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all duration-300 group">
+                              <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] shadow-[0_0_8px_rgba(168,85,247,0.3)] transition-all duration-300">
+                                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                                </svg>
+                              </div>
+                              <div>
+                                <span className="text-white font-semibold text-lg">Live Shopping</span>
+                                <p className="text-white/60 text-sm">Instant purchase during streams</p>
+                              </div>
+                            </div>
+                            
+                            <div className="flex items-center space-x-4 p-6 bg-white/5 backdrop-blur-sm rounded-xl border border-purple-500/30 hover:border-purple-400/50 hover:bg-white/10 hover:shadow-[0_0_20px_rgba(168,85,247,0.3)] transition-all duration-300 group">
+                              <div className="flex-shrink-0 w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-600 rounded-xl flex items-center justify-center group-hover:scale-110 group-hover:shadow-[0_0_15px_rgba(168,85,247,0.6)] shadow-[0_0_8px_rgba(168,85,247,0.3)] transition-all duration-300">
+                                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                </svg>
+                              </div>
+                              <div>
+                                <span className="text-white font-semibold text-lg">Fans React, Tip, Share</span>
+                                <p className="text-white/60 text-sm">Interactive fan engagement</p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {section.id === 'whynow' && (
+                    <div className="mt-8 space-y-8 max-w-6xl">
+                       {/* Main heading */}
+                       <div className="space-y-4 text-left">
+                         <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight text-white font-['Poppins']">
+                           Producers Doing Sh** A** Backwards
+                         </h3>
+                         <p className="text-lg md:text-xl text-gray-400 font-medium font-['Poppins']">
+                           Free Beats? Chasing AdSense? <span className="text-red-400 drop-shadow-[0_0_8px_rgba(239,68,68,0.4)]">Nonsense.</span>
+                         </p>
+                       </div>
+                      
+                      {/* Four Column Layout */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        {/* Card 1 */}
+                        <div className="p-6 bg-purple-500/10 backdrop-blur-sm rounded-xl border border-purple-500/30 hover:border-purple-400/50 hover:bg-purple-500/15 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] transition-all duration-300">
+                          <div className="text-center mb-4">
+                            <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                              <svg className="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                              </svg>
+                            </div>
+                          </div>
+                          <div className="text-center">
+                            <p className="text-white font-semibold text-base mb-2 font-['Poppins']">&quot;Free&quot; Kills Premium Psychology</p>
+                            <p className="text-white/60 text-sm font-['Poppins']">Devalues your work and music to expect nothing</p>
+                          </div>
+                        </div>
+
+                        {/* Card 2 */}
+                        <div className="p-6 bg-purple-500/10 backdrop-blur-sm rounded-xl border border-purple-500/30 hover:border-purple-400/50 hover:bg-purple-500/15 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)] transition-all duration-300">
+                          <div className="text-center mb-4">
+                            <div className="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                              <svg className="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1" />
+                              </svg>
+                            </div>
+                          </div>
+                          <div className="text-center">
+                            <p className="text-white font-semibold text-base mb-2 font-['Poppins']">Ad Revenue is Pennies, Unpredictable, Dying</p>
+                            <p className="text-white/60 text-sm font-['Poppins']">Platforms with shrinking payouts and ad music</p>
+                          </div>
+                        </div>
+
+                        {/* Card 3 */}
+                        <div className="p-6 bg-blue-500/10 backdrop-blur-sm rounded-xl border border-blue-500/30 hover:border-blue-400/50 hover:bg-blue-500/15 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] transition-all duration-300">
+                          <div className="text-center mb-4">
+                            <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                              <svg className="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                              </svg>
+                            </div>
+                          </div>
+                          <div className="text-center">
+                            <p className="text-white font-semibold text-base mb-2 font-['Poppins']">Creators Print Millions Selling Live on BAGR</p>
+                            <p className="text-white/60 text-sm font-['Poppins']">Live commerce is exploding real-time sales, real money</p>
+                          </div>
+                        </div>
+
+                        {/* Card 4 */}
+                        <div className="p-6 bg-blue-500/10 backdrop-blur-sm rounded-xl border border-blue-500/30 hover:border-blue-400/50 hover:bg-blue-500/15 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)] transition-all duration-300">
+                          <div className="text-center mb-4">
+                            <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mx-auto mb-3">
+                              <svg className="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                              </svg>
+                            </div>
+                          </div>
+                          <div className="text-center">
+                            <p className="text-white font-semibold text-base mb-2 font-['Poppins']">Direct-to-Fan is Music&apos;s Default in 2025</p>
+                            <p className="text-white/60 text-sm font-['Poppins']">Cut out middlemen, own your audience, maximize revenue</p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {section.id === 'whyus' && (
+                    <div className="mt-8 space-y-8 max-w-6xl">
+                      {/* Main heading */}
+                      <div className="space-y-4 text-left">
+                        <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight text-white font-['Poppins']">
+                          No One Closer to the Culture
+                        </h3>
+                        <p className="text-lg md:text-xl text-gray-400 font-medium font-['Poppins']">
+                          Producers Turned Founders. <br />
+                          Lived the Pain, Fixing it Firsthand.
+                        </p>
+                      </div>
+                      
+                      {/* Benefits List */}
+                      <div className="space-y-8">
+                        {/* Benefit 1 */}
+                        <div className="flex items-start space-x-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <svg className="w-6 h-6 text-transparent bg-clip-text" fill="url(#gradient)" viewBox="0 0 24 24">
+                              <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                  <stop offset="0%" stopColor="#a855f7" />
+                                  <stop offset="100%" stopColor="#ec4899" />
+                                </linearGradient>
+                              </defs>
+                              <path fill="url(#gradient)" d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 11.495-11.5z"/>
+                            </svg>
+                          </div>
+                          <p className="text-white font-bold text-xl md:text-2xl font-['Poppins']">no more chasing placements; they chase you</p>
+                        </div>
+
+                        {/* Benefit 2 */}
+                        <div className="flex items-start space-x-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <svg className="w-6 h-6 text-transparent bg-clip-text" fill="url(#gradient)" viewBox="0 0 24 24">
+                              <defs>
+                                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                                  <stop offset="0%" stopColor="#a855f7" />
+                                  <stop offset="100%" stopColor="#ec4899" />
+                                </linearGradient>
+                              </defs>
+                              <path fill="url(#gradient2)" d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 11.495-11.5z"/>
+                            </svg>
+                          </div>
+                          <p className="text-white font-bold text-xl md:text-2xl font-['Poppins']">no more juggling 333 YouTube channels; 1 hub, infinite upside</p>
+                        </div>
+
+                        {/* Benefit 3 */}
+                        <div className="flex items-start space-x-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <svg className="w-6 h-6 text-transparent bg-clip-text" fill="url(#gradient)" viewBox="0 0 24 24">
+                              <defs>
+                                <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="0%">
+                                  <stop offset="0%" stopColor="#a855f7" />
+                                  <stop offset="100%" stopColor="#ec4899" />
+                                </linearGradient>
+                              </defs>
+                              <path fill="url(#gradient3)" d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 11.495-11.5z"/>
+                            </svg>
+                          </div>
+                          <p className="text-white font-bold text-xl md:text-2xl font-['Poppins']">no more vanity followers; real artists co-sign, real fans favorite</p>
+                        </div>
+
+                        {/* Benefit 4 */}
+                        <div className="flex items-start space-x-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <svg className="w-6 h-6 text-transparent bg-clip-text" fill="url(#gradient)" viewBox="0 0 24 24">
+                              <defs>
+                                <linearGradient id="gradient4" x1="0%" y1="0%" x2="100%" y2="0%">
+                                  <stop offset="0%" stopColor="#a855f7" />
+                                  <stop offset="100%" stopColor="#ec4899" />
+                                </linearGradient>
+                              </defs>
+                              <path fill="url(#gradient4)" d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 11.495-11.5z"/>
+                            </svg>
+                          </div>
+                          <p className="text-white font-bold text-xl md:text-2xl font-['Poppins']">transparent terms + undeniable ownership</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                  
+                  {section.id === 'whatsinit' && (
+                    <div className="mt-8 space-y-6 max-w-4xl">
+                      {/* Main heading */}
+                      <div className="space-y-4 text-left">
+                        <h3 className="text-xl md:text-2xl lg:text-3xl font-bold leading-tight text-white font-['Poppins']">
+                          The Beatconomy Is Bankable
+                        </h3>
+                        <p className="text-lg md:text-xl text-gray-400 font-medium font-['Poppins']">
+                          beats, sound packs, & loops = multi-$B TAM <br />
+                          retail is shifting to live + entertaining + community-driven.
+                        </p>
+                      </div>
+                      
+                      {/* Benefits Grid - 2x2 Layout */}
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Benefit 1 */}
+                        <div className="flex items-start space-x-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <svg className="w-6 h-6 text-transparent bg-clip-text" fill="url(#gradient)" viewBox="0 0 24 24">
+                              <defs>
+                                <linearGradient id="gradient5" x1="0%" y1="0%" x2="100%" y2="0%">
+                                  <stop offset="0%" stopColor="#a855f7" />
+                                  <stop offset="100%" stopColor="#ec4899" />
+                                </linearGradient>
+                              </defs>
+                              <path fill="url(#gradient5)" d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 11.495-11.5z"/>
+                            </svg>
+                          </div>
+                          <div>
+                            <p className="text-white font-bold text-xl md:text-2xl font-['Poppins'] mb-2">viral adoption</p>
+                            <p className="text-white/70 text-lg font-['Poppins']">mobile-native, live, social; sticky</p>
+                          </div>
+                        </div>
+
+                        {/* Benefit 2 */}
+                        <div className="flex items-start space-x-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <svg className="w-6 h-6 text-transparent bg-clip-text" fill="url(#gradient)" viewBox="0 0 24 24">
+                              <defs>
+                                <linearGradient id="gradient6" x1="0%" y1="0%" x2="100%" y2="0%">
+                                  <stop offset="0%" stopColor="#a855f7" />
+                                  <stop offset="100%" stopColor="#ec4899" />
+                                </linearGradient>
+                              </defs>
+                              <path fill="url(#gradient6)" d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 11.495-11.5z"/>
+                            </svg>
+                          </div>
+                          <div>
+                            <p className="text-white font-bold text-xl md:text-2xl font-['Poppins'] mb-2">recurring revenue</p>
+                            <p className="text-white/70 text-lg font-['Poppins']">live auctions, storefronts, tips</p>
+                          </div>
+                        </div>
+
+                        {/* Benefit 3 */}
+                        <div className="flex items-start space-x-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <svg className="w-6 h-6 text-transparent bg-clip-text" fill="url(#gradient)" viewBox="0 0 24 24">
+                              <defs>
+                                <linearGradient id="gradient7" x1="0%" y1="0%" x2="100%" y2="0%">
+                                  <stop offset="0%" stopColor="#a855f7" />
+                                  <stop offset="100%" stopColor="#ec4899" />
+                                </linearGradient>
+                              </defs>
+                              <path fill="url(#gradient7)" d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 11.495-11.5z"/>
+                            </svg>
+                          </div>
+                          <div>
+                            <p className="text-white font-bold text-xl md:text-2xl font-['Poppins'] mb-2">limitless upside</p>
+                            <p className="text-white/70 text-lg font-['Poppins']">producers hustle hard as they want</p>
+                          </div>
+                        </div>
+
+                        {/* Benefit 4 */}
+                        <div className="flex items-start space-x-4">
+                          <div className="flex-shrink-0 mt-1">
+                            <svg className="w-6 h-6 text-transparent bg-clip-text" fill="url(#gradient)" viewBox="0 0 24 24">
+                              <defs>
+                                <linearGradient id="gradient8" x1="0%" y1="0%" x2="100%" y2="0%">
+                                  <stop offset="0%" stopColor="#a855f7" />
+                                  <stop offset="100%" stopColor="#ec4899" />
+                                </linearGradient>
+                              </defs>
+                              <path fill="url(#gradient8)" d="M13.025 1l-2.847 2.828 6.176 6.176h-16.354v3.992h16.354l-6.176 6.176 2.847 2.828 11.495-11.5z"/>
+                            </svg>
+                          </div>
+                          <div>
+                            <p className="text-white font-bold text-xl md:text-2xl font-['Poppins'] mb-2">f*** the status quo</p>
+                            <p className="text-white/70 text-lg font-['Poppins']">ownership in hip-hop&apos;s mobile revolution</p>
+                          </div>
+                        </div>
+                      </div>
                     </div>
                   )}
                   
@@ -429,7 +857,7 @@ export default function AnimatedSections({ sections }: AnimatedSectionsProps) {
                   )}
                   
                   {section.id === 'pricing' && (
-                    <div className="mt-1 space-y-2 max-w-5xl mx-auto text-center">
+                    <div className="mt-0 space-y-1 max-w-5xl mx-auto text-center">
                       {selectedUserType === 'producers' && (
                         <p className="pricing-subheading text-lg md:text-xl text-white/70 leading-relaxed mb-4 max-w-3xl mx-auto">
                           Turn your beats into income. From bedroom producers to professional studios, 
